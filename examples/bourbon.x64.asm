@@ -1,5 +1,6 @@
 ; bourbon.x64.asm - THE THIRD BOURBON, a windowed game for macOS and Windows.
 ;   schism run bourbon.x64.asm
+; Yours to keep, change and sell. No credit needed (0BSD).
 ;
 ; Things fall. Drink exactly three bourbons and the Voice protects you: crates
 ; become points and everything counts triple. Drink a fourth and left is right.

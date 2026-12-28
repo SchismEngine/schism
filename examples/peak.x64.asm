@@ -1,5 +1,6 @@
 ; peak.x64.asm - THE PEAK, a complete game.
 ;   schism run peak.x64.asm
+; Yours to keep, change and sell. No credit needed (0BSD).
 ;
 ; The Peak lies at a secret altitude from 1 to 99. You have seven attempts.
 ; Everything below the "platform" line is the same on every system.

@@ -52,3 +52,11 @@ ARM64 and x86-64, and then installs the freshly built downloads on all six. On
 Windows it also opens The Third Bourbon. To try the install check here:
 
     scripts/build.sh && bash scripts/check-install.sh site arm64
+
+## License
+
+Schism is under the [MIT License](LICENSE). The sample games in `examples/`,
+which `schism new` copies into your project, are under [0BSD](examples/LICENSE):
+do anything with them, no credit needed. The built programs contain parts of
+Go, under [its own license](licenses/go.txt). `scripts/build.sh` puts all three
+in every download.

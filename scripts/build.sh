@@ -7,16 +7,28 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p site/dist
 
+# The notices that must travel with every copy.
+{
+	echo "Schism, except the sample games:"
+	echo
+	cat LICENSE
+	printf '\n----\n\nThe sample games, including what "schism new" writes:\n\n'
+	cat examples/LICENSE
+	printf '\n----\n\nSchism is built with Go and contains parts of it:\n\n'
+	cat licenses/go.txt
+} >"$stage/LICENSE.txt"
+
 pack() { # goos goarch name
 	d="$stage/$3"
 	mkdir -p "$d"
 	exe=schism
 	[ "$1" = windows ] && exe=schism.exe
 	CGO_ENABLED=0 GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "-s -w" -o "$d/$exe" ./cmd/schism
+	cp "$stage/LICENSE.txt" "$d/"
 	if [ "$1" = windows ]; then
-		(cd "$d" && zip -qX "../$3.zip" "$exe")
+		(cd "$d" && zip -qX "../$3.zip" "$exe" LICENSE.txt)
 	else
-		tar -czf "$stage/$3.tar.gz" -C "$d" "$exe"
+		tar -czf "$stage/$3.tar.gz" -C "$d" "$exe" LICENSE.txt
 	fi
 }
 
@@ -34,8 +46,9 @@ for p in $pids; do wait "$p"; done
 
 mv "$stage"/*.tar.gz "$stage"/*.zip site/dist/
 mv "$stage/schism.wasm" site/schism.wasm
+mv "$stage/LICENSE.txt" site/LICENSE.txt
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" site/wasm_exec.js
-chmod 644 site/schism.wasm site/wasm_exec.js
+chmod 644 site/LICENSE.txt site/schism.wasm site/wasm_exec.js
 cd site/dist
 if command -v sha256sum >/dev/null; then sha256sum schism-*; else shasum -a 256 schism-*; fi >SHA256SUMS
 ls -l

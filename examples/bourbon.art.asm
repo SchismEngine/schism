@@ -247,6 +247,7 @@ m_far:    db "TOO FAR. LEFT IS RIGHT.", 0
 m_hit:    db "TRANSITIVE DEPENDENCY!", 0
 m_fade:   db "THE VOICE FADES", 0
 
+; two backdrops, AI-generated with Higgsfield
 arbiter_img: incbin "arbiter.raw"
 crypt_img:   incbin "crypt.raw"
 

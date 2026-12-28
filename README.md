@@ -18,6 +18,7 @@ Arrows or A/D move, Space begins, Escape quits.
 | `cmd/wasm` | The same assembler, for the website |
 | `examples/` | Hello, The Peak (a text game) and The Third Bourbon (a windowed game for macOS and Windows), for both architectures |
 | `scripts/backdrop.py` | Turns a picture into a backdrop for The Third Bourbon |
+| `scripts/label.py` | Marks the website's pictures as AI-generated in their metadata; run it after exporting one |
 | `site/` | The website, installers and (once built) downloads |
 | `scripts/build.sh` | Builds every download and the WebAssembly into `site/` |
 
@@ -60,3 +61,6 @@ which `schism new` copies into your project, are under [0BSD](examples/LICENSE):
 do anything with them, no credit needed. The built programs contain parts of
 Go, under [its own license](licenses/go.txt). `scripts/build.sh` puts all three
 in every download.
+
+The pictures on the website and the backdrops in The Third Bourbon were
+AI-generated with [Higgsfield](https://higgsfield.ai).

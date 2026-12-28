@@ -55,8 +55,8 @@ read:                           ; fills buf, returns rax = bytes read
     add  rsp, 56
     ret
 
-exit:
-    sub  rsp, 40
+exit:                           ; jumped to, so the stack is already aligned
+    sub  rsp, 32
     xor  ecx, ecx
     call [ExitProcess]
 %else

@@ -19,10 +19,10 @@
   <div class="sects" role="group" aria-label="Choose your denomination"><button data-sect="x86">x86</button><button data-sect="arm">ARM</button></div>
 </div></header>
 <main class="wrap"><div class="doc">
-<aside><a href="#start">First rites</a><a href="#commands">Commands</a><a href="#targets">Targets</a><a href="#source">Source files</a><a href="#directives">Directives</a><a href="#macros">Macros</a><a href="#x86">x86-64</a><a href="#arm">ARM64</a><a href="#os">Speaking to the system</a><a href="#limits">Limits</a></aside>
+<aside><a href="#start">First rites</a><a href="#commands">Commands</a><a href="#targets">Targets</a><a href="#source">Source files</a><a href="#directives">Directives</a><a href="#macros">Macros</a><a href="#x86">x86-64</a><a href="#arm">ARM64</a><a href="#os">Speaking to the system</a><a href="#scripture">The thick manuals</a><a href="#limits">Limits</a></aside>
 <article>
 <h1>The manual</h1>
-<p class="lede">This is the thin manual. It covers Schism itself. For what the instructions do, you want the thick ones: Intel's <em>Software Developer's Manual</em> or the <em>Arm Architecture Reference Manual</em>.</p>
+<p class="lede">This is the thin manual. It covers Schism itself. For what the instructions do, you want <a href="#scripture">the thick ones</a>, from Intel, Arm and the makers of your operating system.</p>
 
 <h2 id="start">First rites</h2>
 <pre>schism new mygame
@@ -131,6 +131,58 @@ extern NSBeep, "/System/Library/Frameworks/AppKit.framework/AppKit"</pre>
 adrl x8, WriteFile          ; ARM64
 ldr  x8, [x8]
 blr  x8</pre>
+
+<h2 id="scripture">The thick manuals</h2>
+<p>The cult is optional. These are not. Every link below is real and free to read.</p>
+<h3>x86-64</h3>
+<div class="tbl"><table>
+<tr><td>The scripture</td><td><a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">Intel Software Developer&rsquo;s Manuals</a>. Volume 2 describes every instruction. AMD&rsquo;s <a href="https://docs.amd.com/v/u/en-US/40332-PUB">Architecture Programmer&rsquo;s Manual</a> covers the same ground.</td></tr>
+<tr><td>Quick lookup</td><td><a href="https://www.felixcloutier.com/x86/">x86 and amd64 instruction reference</a>, an unofficial copy of Volume 2 with one page per instruction.</td></tr>
+<tr><td>Going faster</td><td><a href="https://www.agner.org/optimize/">Agner Fog&rsquo;s optimization manuals</a>, and measured timings for each instruction at <a href="https://uops.info/table.html">uops.info</a>.</td></tr>
+</table></div>
+<h3>ARM64</h3>
+<div class="tbl"><table>
+<tr><td>The scripture</td><td><a href="https://support.arm.com/documentation/ddi0487/latest">Arm Architecture Reference Manual for A-profile</a>. It covers the whole architecture and is enormous.</td></tr>
+<tr><td>Quick lookup</td><td><a href="https://support.arm.com/documentation/ddi0602/latest">A64 instruction set</a>, one page per instruction.</td></tr>
+<tr><td>Start here</td><td><a href="https://support.arm.com/documentation/102374/latest">A64 Instruction Set Architecture Guide</a>, Arm&rsquo;s own short introduction.</td></tr>
+<tr><td>Calling functions</td><td><a href="https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst">Procedure Call Standard</a>: which registers carry arguments and which you must give back.</td></tr>
+<tr><td>Going faster</td><td><a href="https://dougallj.github.io/applecpu/firestorm.html">Apple M1 performance core measurements</a>, unofficial and thorough.</td></tr>
+</table></div>
+<h3>macOS</h3>
+<div class="tbl"><table>
+<tr><td>Calling functions</td><td><a href="https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms">Writing ARM64 code for Apple platforms</a> lists where Apple departs from Arm&rsquo;s rules. Intel Macs follow the <a href="https://gitlab.com/x86-psABIs/x86-64-ABI">System V ABI</a>.</td></tr>
+<tr><td>Objective-C</td><td><a href="https://developer.apple.com/documentation/objectivec/objc_msgsend">objc_msgSend</a> and <a href="https://developer.apple.com/documentation/objectivec/objective-c-runtime">the runtime</a>. Every window begins here.</td></tr>
+<tr><td>A window</td><td><a href="https://developer.apple.com/documentation/appkit/nsapplication">NSApplication</a> and <a href="https://developer.apple.com/documentation/appkit/nswindow">NSWindow</a>.</td></tr>
+<tr><td>Pixels</td><td><a href="https://developer.apple.com/documentation/coregraphics/cgcontext">CGContext</a> and <a href="https://developer.apple.com/documentation/quartzcore/calayer">CALayer</a>, as used by The Third Bourbon. <a href="https://developer.apple.com/documentation/metal">Metal</a> when you want the GPU.</td></tr>
+<tr><td>Sound</td><td><a href="https://developer.apple.com/documentation/appkit/nssound">NSSound</a> for simple effects, <a href="https://developer.apple.com/documentation/audiotoolbox/audio-queue-services">Audio Queue Services</a> for a steady stream.</td></tr>
+<tr><td>File format</td><td><a href="https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h">Mach-O header</a>, from Apple&rsquo;s kernel source.</td></tr>
+</table></div>
+<h3>Windows</h3>
+<div class="tbl"><table>
+<tr><td>Calling functions</td><td><a href="https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention">x64 calling convention</a> and <a href="https://learn.microsoft.com/en-us/cpp/build/arm64-windows-abi-conventions">ARM64 conventions</a>.</td></tr>
+<tr><td>A window</td><td><a href="https://learn.microsoft.com/en-us/windows/win32/learnwin32/your-first-windows-program">Your first Windows program</a>, then the <a href="https://learn.microsoft.com/en-us/windows/win32/apiindex/windows-api-list">Windows API index</a>.</td></tr>
+<tr><td>Pixels</td><td><a href="https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-stretchdibits">StretchDIBits</a>, as used by The Third Bourbon. <a href="https://learn.microsoft.com/en-us/windows/win32/direct3d11/atoc-dx-graphics-direct3d-11">Direct3D 11</a> when you want the GPU.</td></tr>
+<tr><td>Keys and time</td><td><a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes">Virtual-key codes</a> and <a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps">high-resolution timing</a>.</td></tr>
+<tr><td>Sound</td><td><a href="https://learn.microsoft.com/en-us/windows/win32/multimedia/the-playsound-function">PlaySound</a> for simple effects, <a href="https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi">WASAPI</a> for a steady stream.</td></tr>
+<tr><td>File format</td><td><a href="https://learn.microsoft.com/en-us/windows/win32/debug/pe-format">PE format</a>.</td></tr>
+</table></div>
+<h3>Linux</h3>
+<p>Schism does not link to Linux libraries, so a windowed game speaks to the display server through a socket, or to the kernel&rsquo;s own devices. This is the hard road.</p>
+<div class="tbl"><table>
+<tr><td>System calls</td><td><a href="https://man7.org/linux/man-pages/man2/syscall.2.html">How to make one</a> and <a href="https://man7.org/linux/man-pages/man2/syscalls.2.html">the full list</a>. Numbers for <a href="https://github.com/torvalds/linux/blob/master/arch/x86/entry/syscalls/syscall_64.tbl">x86-64</a> and <a href="https://github.com/torvalds/linux/blob/master/scripts/syscall.tbl">ARM64</a>.</td></tr>
+<tr><td>A window</td><td><a href="https://www.x.org/releases/current/doc/xproto/x11protocol.html">X11 protocol</a>, byte by byte, or <a href="https://wayland-book.com/">the Wayland book</a>.</td></tr>
+<tr><td>Pixels, no window</td><td><a href="https://docs.kernel.org/fb/api.html">Framebuffer device</a>, or the newer <a href="https://docs.kernel.org/gpu/drm-kms.html">kernel mode setting</a>.</td></tr>
+<tr><td>Keys</td><td><a href="https://docs.kernel.org/input/input.html">Linux input</a>, for reading keyboards and gamepads directly.</td></tr>
+<tr><td>File format</td><td><a href="https://man7.org/linux/man-pages/man5/elf.5.html">ELF</a>.</td></tr>
+</table></div>
+<h3>Making it a game</h3>
+<div class="tbl"><table>
+<tr><td>The loop</td><td><a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a>, on keeping the rules steady when the frames are not.</td></tr>
+<tr><td>Drawing</td><td><a href="https://lodev.org/cgtutor/">Lode&rsquo;s Computer Graphics Tutorial</a>: software rendering from plasma to raycasting, with nothing but pixels.</td></tr>
+<tr><td>Tricks</td><td><a href="https://graphics.stanford.edu/~seander/bithacks.html">Bit Twiddling Hacks</a>.</td></tr>
+<tr><td>Sound files</td><td><a href="https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/WAVE.html">WAVE specifications</a>. The Third Bourbon builds its own in memory.</td></tr>
+<tr><td>A second opinion</td><td><a href="https://godbolt.org/">Compiler Explorer</a> shows the assembly a compiler would write. Copying is a form of prayer.</td></tr>
+</table></div>
 
 <h2 id="limits">Limits</h2>
 <ul>

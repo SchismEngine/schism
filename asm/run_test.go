@@ -272,9 +272,8 @@ clobber:    mov rcx, 0xbad
             mov r11, rcx
             ret
 aligned:    test spl, 15            ; inside a function called correctly
-            jnz .bad
+            jnz bad
             ret
-.bad:       ud2
 GetStdHandle:
             call aligned
             lea eax, [rcx + 0x1000]
@@ -306,10 +305,13 @@ io:         mov edi, eax
             mov [r9], eax
             mov eax, 1
             jmp clobber
-ExitProcess:mov edi, ecx
+ExitProcess:call aligned
+            mov edi, ecx
             mov eax, 60
             syscall
-bad:        ud2
+bad:        mov edi, 99             ; an illegal instruction would hang under emulation
+            mov eax, 60
+            syscall
 align 8
 entry:      dq 0
 `

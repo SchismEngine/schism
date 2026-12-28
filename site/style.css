@@ -122,6 +122,14 @@ textarea:focus-visible { outline-offset: -3px; }
 .heresy button { all: unset; cursor: pointer; text-decoration: underline; }
 @media (max-width: 860px) { .altar { grid-template-columns: minmax(0, 1fr); } .altar > div + div { border-left: 0; border-top: 1px solid var(--rule); } textarea, .bytes { min-height: 0; height: 380px; flex: none; } textarea { font-size: 16px; } }
 
+/* friction */
+.versus { width: 100%; margin-top: 48px; border-collapse: collapse; table-layout: fixed; }
+.versus th, .versus td { text-align: left; vertical-align: top; padding: 16px 24px 16px 0; border-bottom: 1px solid var(--rule); }
+.versus th { font: 600 1.9rem/1 var(--display); }
+.versus td:first-child { color: var(--muted); }
+.versus td:last-child { font-size: 1.2rem; line-height: 1.4; }
+@media (max-width: 560px) { .versus th { font-size: 1.5rem; } .versus th, .versus td { padding-right: 14px; } .versus td:last-child { font-size: 1.05rem; } }
+
 /* denominations */
 .sides { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
 .side { position: relative; padding: clamp(28px, 5vw, 72px); padding-top: clamp(320px, 42vw, 620px); display: flex; flex-direction: column; align-items: flex-start; isolation: isolate; overflow: hidden; }

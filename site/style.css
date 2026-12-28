@@ -46,11 +46,11 @@ section { padding-block: clamp(64px, 9vw, 128px); }
 .brand { display: flex; align-items: center; gap: 10px; font: 600 1.9rem/1 var(--display); text-decoration: none; margin-right: auto; }
 .brand img { width: 30px; height: 30px; }
 .nav nav { display: flex; gap: 24px; font-size: .97rem; }
-.nav nav a { text-decoration: none; padding-block: 10px; }
+.nav nav a { white-space: nowrap; text-decoration: none; padding-block: 10px; }
 .sects { display: flex; border: 2px solid var(--ink); border-radius: 2px; }
 .sects button { min-height: 40px; min-width: 60px; padding: 0 12px; border: 0; background: none; color: inherit; font: 600 .95rem var(--body); cursor: pointer; }
 .sects button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-@media (max-width: 860px) { .nav nav { display: none; } }
+@media (max-width: 940px) { .nav nav { display: none; } }
 
 /* the split hero */
 .hero { position: relative; min-height: min(calc(100svh - 64px), 1000px); display: flex; align-items: flex-end; padding-block: 40vh clamp(28px, 5vw, 64px); overflow: hidden; isolation: isolate; transition: --split 1.1s cubic-bezier(.7, 0, .2, 1); }

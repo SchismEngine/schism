@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 )
 
@@ -19,7 +20,12 @@ const testImage = "ubuntu:24.04"
 func linuxRun(t *testing.T, bin []byte, stdin string) string {
 	dir := t.TempDir()
 	p := filepath.Join(dir, "prog")
-	if err := os.WriteFile(p, bin, 0o755); err != nil {
+	// Start no other program while this one is open for writing: the newcomer
+	// would inherit the open file, and Linux will not run a file in that state.
+	syscall.ForkLock.RLock()
+	err := os.WriteFile(p, bin, 0o755)
+	syscall.ForkLock.RUnlock()
+	if err != nil {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(p)

@@ -25,8 +25,10 @@ Arrows or A/D move, Space begins, Escape quits.
 ## Website
 
 The site's home is https://schismengine.com. Run `scripts/build.sh`, then upload
-`site/`. The installers default to that address, and the page shows a longer
-install command when it is served from anywhere else.
+`site/`. Build again after editing `style.css` or `main.js`: that updates the
+version in their addresses, so visitors get the new ones without a hard refresh.
+The installers default to schismengine.com, and the page shows a longer install
+command when it is served from anywhere else.
 
     python3 -m http.server 8614 --directory site
 

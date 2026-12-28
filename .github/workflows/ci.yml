@@ -51,6 +51,8 @@ jobs:
       - name: Check formatting
         run: test -z "$(gofmt -l .)"
       - run: sh scripts/build.sh
+      - name: Check that the pages name the current style and script
+        run: git diff --exit-code site
       - uses: actions/upload-artifact@v7
         with:
           name: site

@@ -166,7 +166,7 @@ if ($('#altar')) {
   const wake = async () => {
     try {
       const go = new Go()
-      const resp = await fetch('schism.wasm')
+      const resp = await fetch('schism.wasm', { cache: 'no-cache' })
       if (!resp.ok) throw new Error(`the server answered ${resp.status}`)
       const { instance } = await WebAssembly.instantiate(await resp.arrayBuffer(), go.importObject)
       document.addEventListener('schism-ready', () => { ready = true; load(); assemble() }, { once: true })

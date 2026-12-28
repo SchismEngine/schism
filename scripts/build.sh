@@ -49,6 +49,17 @@ mv "$stage/schism.wasm" site/schism.wasm
 mv "$stage/LICENSE.txt" site/LICENSE.txt
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" site/wasm_exec.js
 chmod 644 site/LICENSE.txt site/schism.wasm site/wasm_exec.js
+
+# Name the version of each file in its address, so that browsers never pair a
+# new page with an old style or script.
+for f in style.css main.js; do
+	v="$(git hash-object "site/$f" | cut -c1-8)"
+	for page in site/index.html site/manual.html; do
+		sed "s/\"$f[^\"]*\"/\"$f?v=$v\"/" "$page" >"$stage/page"
+		cat "$stage/page" >"$page"
+	done
+done
+
 cd site/dist
 if command -v sha256sum >/dev/null; then sha256sum schism-*; else shasum -a 256 schism-*; fi >SHA256SUMS
 ls -l

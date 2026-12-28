@@ -1,0 +1,41 @@
+#!/bin/sh
+# Builds everything the website serves: six native toolchains, checksums, and
+# the WebAssembly assembler. Output goes to site/dist and site/.
+set -eu
+cd "$(dirname "$0")/.."
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+mkdir -p site/dist
+
+pack() { # goos goarch name
+	d="$stage/$3"
+	mkdir -p "$d"
+	exe=schism
+	[ "$1" = windows ] && exe=schism.exe
+	CGO_ENABLED=0 GOOS="$1" GOARCH="$2" go build -trimpath -ldflags "-s -w" -o "$d/$exe" ./cmd/schism
+	if [ "$1" = windows ]; then
+		(cd "$d" && zip -qX "../$3.zip" "$exe")
+	else
+		tar -czf "$stage/$3.tar.gz" -C "$d" "$exe"
+	fi
+}
+
+pids=""
+for t in darwin/arm64/macos-arm64 darwin/amd64/macos-x64 linux/amd64/linux-x64 linux/arm64/linux-arm64 windows/amd64/windows-x64 windows/arm64/windows-arm64; do
+	IFS=/ read -r os arch name <<-T
+		$t
+	T
+	pack "$os" "$arch" "schism-$name" &
+	pids="$pids $!"
+done
+GOOS=js GOARCH=wasm go build -trimpath -ldflags "-s -w" -o "$stage/schism.wasm" ./cmd/wasm &
+pids="$pids $!"
+for p in $pids; do wait "$p"; done
+
+mv "$stage"/*.tar.gz "$stage"/*.zip site/dist/
+mv "$stage/schism.wasm" site/schism.wasm
+cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" site/wasm_exec.js
+chmod 644 site/schism.wasm site/wasm_exec.js
+cd site/dist
+if command -v sha256sum >/dev/null; then sha256sum schism-*; else shasum -a 256 schism-*; fi >SHA256SUMS
+ls -l

@@ -1,0 +1,4 @@
+site/dist/
+site/schism.wasm
+site/wasm_exec.js
+.DS_Store

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schism, the game engine without the engine</title>
+<meta name="description" content="A real x86-64 and ARM64 assembler for macOS, Linux and Windows. Conjure games into existence with ten fingers and a good hardware reference manual.">
+<link rel="canonical" href="https://schismengine.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://schismengine.com/"><meta property="og:site_name" content="Schism">
+<meta property="og:title" content="Schism"><meta property="og:description" content="Conjure games from nothing.">
+<meta property="og:image" content="https://schismengine.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.schismSect === "arm") document.documentElement.dataset.sect = "arm" } catch {}</script>
+</head>
+<body>
+<header class="nav wrap"><div>
+  <a class="brand" href="#top"><img src="favicon.svg" alt="">Schism</a>
+  <nav aria-label="Main"><a href="#voice">The Voice</a><a href="#ai">Our AI</a><a href="#altar">Try it</a><a href="#bourbon">The game</a><a href="#install">Install</a><a href="manual.html">Manual</a></nav>
+  <div class="sects" role="group" aria-label="Choose your denomination"><button data-sect="x86">x86</button><button data-sect="arm">ARM</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/hero-x86.webp" alt="A hooded, faceless figure in a red robe, hands held out over an invisible keyboard, in a candlelit cathedral of server racks" fetchpriority="high">
+  <i></i>
+  <img class="arm" src="img/hero-arm.webp" alt="">
+  <div class="wrap"><div>
+    <h1>Conjure games from nothing</h1>
+    <div>
+      <p class="lede">Schism is a game engine with the engine removed. What remains is a working x86-64 and ARM64 assembler, your ten fingers, and a good hardware reference manual.</p>
+      <div class="actions"><a class="btn" id="get" href="#install">Install Schism</a><a class="btn ghost" href="#altar">Assemble something now</a></div>
+      <p class="small" style="margin:16px 0 0">Created entirely with the assistance of <a href="#ai">AI*</a></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="wrap" id="voice"><div class="split">
+  <img src="img/bourbon.webp" alt="Three glasses of bourbon in a row beside a beige keyboard and a thick leather manual. The third glass glows." width="1800" height="1013" loading="lazy">
+  <div>
+    <h2>The third bourbon spoke</h2>
+    <p>Nobody knows the founder's name. The records hold only a title: the Arbiter of Disunity.</p>
+    <p>One evening the Arbiter finished a bourbon, and the code was still code. After a second, the code was merely long. Then came the third, exactly the third, and something in the room cleared its throat.</p>
+    <p class="voice">&ldquo;Thou hast four thousand dependencies, and not one of them is thine.&rdquo;</p>
+    <p>The Arbiter had reached Ballmer's Peak. By morning there was an assembler. There was also a headache, which the license does not cover.</p>
+  </div>
+</div></section>
+
+<section class="peak" aria-labelledby="peak-h">
+  <img src="img/peak.webp" alt="Robed pilgrims climb the left side of a needle-sharp mountain toward a lit summit, and tumble down the right" loading="lazy">
+  <div class="wrap">
+    <h2 id="peak-h">Ballmer's Peak is narrow</h2>
+    <div class="pour"><div class="glasses" role="group" aria-label="Pour bourbons"></div><output id="said" aria-live="polite">Pour a glass. Mind the summit.</output></div>
+  </div>
+</section>
+
+<section class="wrap" id="ai"><div>
+  <div class="head"><h2>Built entirely with AI*</h2><p class="lede">*Artifact Integrations: the disciplined practice of bringing physical artifacts into your workflow. Schism is AI-native, AI-first and AI-only. No other kind was consulted.</p></div>
+  <div class="three">
+    <div><img src="img/keyboard.webp" alt="A blank keyboard enshrined upright in a golden reliquary" loading="lazy"><h3>The Keyboard</h3><p>Our primary input model. It has roughly a hundred parameters, and you can see all of them. Responds instantly to prompting, provided you prompt it one key at a time.</p></div>
+    <div><img src="img/manual.webp" alt="An immense hardware manual chained to a lectern, light rising from its pages" loading="lazy"><h3>The Manual</h3><p>A context window several thousand pages long. It has never hallucinated an instruction. Any mistakes are in the errata, which is also a manual.</p></div>
+    <div><img src="img/glass.webp" alt="A glass of bourbon floating above an altar with a golden halo behind it" loading="lazy"><h3>The Glass</h3><p>Controls temperature. Set to three for best results. Higher values produce more creative output and fewer working programs.</p></div>
+  </div>
+</div></section>
+
+<section class="conjure wrap"><div class="split">
+  <div>
+    <h2>You are the missing features</h2>
+    <ul class="included">
+      <li><b>Renderer</b><span>You, writing to memory.</span></li>
+      <li><b>Physics</b><span>You. Gravity is provided by the planet.</span></li>
+      <li><b>Asset pipeline</b><span><code>incbin "dragon.raw"</code></span></li>
+      <li><b>Visual scripting</b><span>You can see the script.</span></li>
+      <li><b>Garbage collector</b><span>There will be no garbage.</span></li>
+      <li><b>Hot reload</b><span>Run it again. It assembles in milliseconds.</span></li>
+      <li><b>Multiplayer</b><span>Two chairs.</span></li>
+      <li><b>Console support</b><span>Yes, the one with text in it.</span></li>
+    </ul>
+  </div>
+  <div><img src="img/conjure.webp" alt="A hooded figure types by candlelight as a glowing pixel knight and dragon form in the smoke above the keys" loading="lazy">
+  <p class="small" style="margin-top:14px">An adherent summons a sprite. Allow six to eight weeks.</p></div>
+</div></section>
+
+<section class="wrap" id="altar"><div>
+  <div class="head"><h2>Approach the altar</h2><p class="lede">This is the real assembler, running in your browser. Edit the source and watch it become machine code, then take the executable home.</p></div>
+  <div class="altar">
+    <div>
+      <div class="bar"><label for="ex">Program <select id="ex"><option value="hello">Hello</option><option value="peak">The Peak, a whole game</option></select></label>
+      <label for="tgt">Target <select id="tgt"><option value="macos-arm64">macOS, ARM64</option><option value="macos-x64">macOS, x86-64</option><option value="linux-x64">Linux, x86-64</option><option value="linux-arm64">Linux, ARM64</option><option value="windows-x64">Windows, x86-64</option><option value="windows-arm64">Windows, ARM64</option></select></label></div>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Assembly source"></textarea>
+    </div>
+    <div>
+      <div class="bar"><strong id="status" role="status">Waking the assembler</strong><button class="btn" id="save" disabled>Download program</button></div>
+      <pre class="bytes" id="out" tabindex="0" aria-label="Machine code"></pre>
+    </div>
+  </div>
+  <p class="small" id="after" style="margin-top:16px"></p>
+</div></section>
+
+<section class="wrap" id="bourbon"><div class="split game">
+  <video src="img/bourbon-play.mp4" poster="img/bourbon-play.webp" width="960" height="600" muted loop playsinline controls preload="none" aria-label="The Third Bourbon being played: a hooded figure dodges falling crates and catches glasses in a candlelit cathedral"></video>
+  <div>
+    <h2>The first miracle</h2>
+    <p>The Third Bourbon is a real game with a window, sound and a cathedral. On a Mac it is 4,573 bytes of x86-64 or 5,196 of ARM64. On Windows it is smaller still. The paintings are extra.</p>
+    <p>Catch exactly three glasses and the Voice protects you. Catch a fourth and left is right. Dodge the crates. They are your dependencies.</p>
+    <pre tabindex="0">schism new miracle --bourbon
+schism run miracle/game.arm64.asm
+# or game.x64.asm on Intel and AMD</pre>
+    <p class="small">For macOS and Windows. The source comes with it, and every line is assembly.</p>
+  </div>
+</div></section>
+
+<section class="sides" aria-label="Denominations">
+  <div class="side x"><img src="img/sect-x86.webp" alt="A crowd in red robes kneels before a colossal processor on a gilded altar" loading="lazy">
+    <h2>The Church of x86</h2>
+    <p>Instructions from one to fifteen bytes long, because nothing may ever be thrown away. Sixteen registers, each with four names. We have carried the eight-bit past into the sixty-four-bit present, and it is heavy, and it is warm.</p>
+    <button class="btn" data-sect="x86">Kneel with x86</button></div>
+  <div class="side a"><img src="img/sect-arm.webp" alt="Four monks in green habits sit in a bare stone chapel, contemplating one tiny chip" loading="lazy">
+    <h2>The Order of ARM</h2>
+    <p>Every instruction is four bytes. If your constant does not fit, reconsider your constant. Thirty-one registers, so that none need speak to memory unless spoken to. We own one chair and it runs without a fan.</p>
+    <button class="btn" data-sect="arm">Sit with ARM</button></div>
+</section>
+
+<section class="wrap saints"><div>
+  <h2>The faithful speak</h2>
+  <div class="three">
+    <figure><img src="img/saint1.webp" alt="Gold-leaf icon of a faceless hooded saint holding a soldering iron" loading="lazy"><blockquote>&ldquo;I shipped a black window in only nine months. It is the exact black I wanted.&rdquo;</blockquote><figcaption class="small">Brother Carry, Keeper of the Flag</figcaption></figure>
+    <figure><img src="img/saint2.webp" alt="Gold-leaf icon of a faceless saint in green holding a microchip" loading="lazy"><blockquote>&ldquo;My build has no warnings, because it has no opinions.&rdquo;</blockquote><figcaption class="small">Sister Endian, the Lesser</figcaption></figure>
+    <figure><img src="img/saint3.webp" alt="Gold-leaf icon of a faceless hooded saint embracing an enormous book" loading="lazy"><blockquote>&ldquo;I looked up one instruction in March. I am on page 2,911.&rdquo;</blockquote><figcaption class="small">Novice Segfault, currently at large</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="install wrap" id="install"><div>
+  <h2>Take up the instrument</h2>
+  <p class="lede">One file, about a megabyte packed, with nothing else to install. No account, no launcher, no launcher for the launcher.</p>
+  <div class="tabs" role="tablist" aria-label="Operating system"><button role="tab" id="tab-macos" data-os="macos" aria-controls="cmdbox">macOS</button><button role="tab" id="tab-linux" data-os="linux" aria-controls="cmdbox">Linux</button><button role="tab" id="tab-windows" data-os="windows" aria-controls="cmdbox">Windows</button></div>
+  <div class="cmd" id="cmdbox" role="tabpanel"><pre id="cmd" tabindex="0"></pre><button id="copy">Copy</button></div>
+  <p class="small" id="osnote"></p>
+  <ul class="files" id="files"></ul>
+  <p class="small">Verify against <a href="dist/SHA256SUMS">SHA256SUMS</a>. Then run <code>schism new mygame</code>, which gives you a complete game to desecrate.</p>
+</div></section>
+
+<section class="wrap"><div class="split" style="align-items:start">
+  <h2>Doubts, and their remedies</h2>
+  <div>
+    <details open><summary>Is this real?</summary><p>The game engine is a joke. The assembler is not. It turns x86-64 and ARM64 source into native executables for macOS, Linux and Windows, with no linker or SDK involved. The Peak, the sample game, is 1,002 bytes on Linux.</p></details>
+    <details><summary>Is this a cult?</summary><p>We prefer &ldquo;strongly opinionated framework&rdquo;. You may leave at any time with <code>ret</code>.</p></details>
+    <details><summary>Where is the editor?</summary><p>Look down. It has keys on it.</p></details>
+    <details><summary>Can I make a 3D game?</summary><p>Yes. There is nothing stopping you. There is also nothing helping you. On macOS and Windows, <code>extern</code> reaches any system library, including the graphics ones.</p></details>
+    <details><summary>Must I drink three bourbons?</summary><p>No. Three is a number in a story. The assembler works equally well on water, and so do you.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="wrap"><div><p class="small">Schism 3.0.0, one for each. *AI stands for Artifact Integrations.</p><p class="small"><a href="manual.html">Manual</a> &nbsp; <a href="#install">Install</a> &nbsp; <a href="#top">Ascend</a></p></div></footer>
+<script src="wasm_exec.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

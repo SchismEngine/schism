@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schism manual</title>
+<meta name="description" content="How to write, build and run programs with the Schism assembler.">
+<link rel="canonical" href="https://schismengine.com/manual.html">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { if (localStorage.schismSect === "arm") document.documentElement.dataset.sect = "arm" } catch {}</script>
+</head>
+<body>
+<header class="nav wrap"><div>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="">Schism</a>
+  <nav aria-label="Main"><a href="index.html#voice">The Voice</a><a href="index.html#altar">Try it</a><a href="index.html#install">Install</a><a href="manual.html" aria-current="page">Manual</a></nav>
+  <div class="sects" role="group" aria-label="Choose your denomination"><button data-sect="x86">x86</button><button data-sect="arm">ARM</button></div>
+</div></header>
+<main class="wrap"><div class="doc">
+<aside><a href="#start">First rites</a><a href="#commands">Commands</a><a href="#targets">Targets</a><a href="#source">Source files</a><a href="#directives">Directives</a><a href="#macros">Macros</a><a href="#x86">x86-64</a><a href="#arm">ARM64</a><a href="#os">Speaking to the system</a><a href="#limits">Limits</a></aside>
+<article>
+<h1>The manual</h1>
+<p class="lede">This is the thin manual. It covers Schism itself. For what the instructions do, you want the thick ones: Intel's <em>Software Developer's Manual</em> or the <em>Arm Architecture Reference Manual</em>.</p>
+
+<h2 id="start">First rites</h2>
+<pre>schism new mygame
+schism run mygame/game.arm64.asm     # or game.x64.asm</pre>
+<p><code>new</code> writes a small, complete number-guessing game that already runs on your machine. Change it until it is yours.</p>
+
+<h2 id="commands">Commands</h2>
+<div class="tbl"><table>
+<tr><td><code>schism build f.asm</code></td><td>Assemble an executable. <code>-o name</code> sets the output, <code>-t target</code> the platform. <code>--gui</code> makes a Windows program without a console.</td></tr>
+<tr><td><code>schism run f.asm args</code></td><td>Assemble to a temporary file, run it, and pass on its exit code.</td></tr>
+<tr><td><code>schism list f.asm</code></td><td>Show the address and bytes of every line.</td></tr>
+<tr><td><code>schism new name</code></td><td>Start a game. <code>--arch x64</code> or <code>--arch arm64</code> picks a side. <code>--bourbon</code> starts from The Third Bourbon, a windowed game for macOS and Windows, instead.</td></tr>
+<tr><td><code>schism targets</code></td><td>List what it can build for.</td></tr>
+<tr><td><code>schism pour 3</code></td><td>Consult the Voice.</td></tr>
+</table></div>
+
+<h2 id="targets">Targets</h2>
+<p>Any machine can build for any other: <code>linux-x64</code>, <code>linux-arm64</code>, <code>macos-x64</code>, <code>macos-arm64</code>, <code>windows-x64</code>, <code>windows-arm64</code>. There is no linker and no SDK. macOS programs are signed as they are written, so Apple silicon will run them.</p>
+<p><code>bin-x64</code> and <code>bin-arm64</code> produce raw bytes with no header, placed at the address given by <code>org</code>.</p>
+<p>Without <code>-t</code>, Schism builds for this machine. A file named <code>*.x64.asm</code> or <code>*.arm64.asm</code> always uses that architecture.</p>
+
+<h2 id="source">Source files</h2>
+<p>One instruction per line. Comments begin with <code>;</code> or <code>//</code>. Execution starts at <code>_start</code>, or at the label named by <code>entry</code>.</p>
+<pre>section .text
+_start:                 ; a label
+.again:                 ; a local label, belonging to _start
+    dec  ecx
+    jnz  .again
+
+section .rodata
+msg db "Hello\n", 0
+len equ $ - msg         ; $ is the current address, $$ the section start</pre>
+<p>Numbers may be <code>42</code>, <code>0x2a</code>, <code>2ah</code>, <code>0b101010</code> or <code>'*'</code>, with underscores wherever they help. Expressions use C's operators. Leave spaces around <code>%</code> when you mean remainder. Double-quoted strings understand <code>\n \r \t \0 \e \xNN</code>; single-quoted strings are literal.</p>
+
+<h2 id="directives">Directives</h2>
+<div class="tbl"><table>
+<tr><td><code>section .text</code></td><td>Also <code>.rodata</code>, <code>.data</code> and <code>.bss</code>. There are no others.</td></tr>
+<tr><td><code>db dw dd dq</code></td><td>Store 1, 2, 4 or 8 byte values. <code>dd 1.5</code> and <code>dq 1.5</code> store floats. ARM habits such as <code>.byte</code>, <code>.word</code>, <code>.quad</code> and <code>.asciz</code> work too.</td></tr>
+<tr><td><code>resb resw resd resq n</code></td><td>Reserve space, usually in <code>.bss</code>.</td></tr>
+<tr><td><code>name equ value</code></td><td>Name a constant.</td></tr>
+<tr><td><code>times n instruction</code></td><td>Repeat something, such as <code>times 510-($-$$) db 0</code>.</td></tr>
+<tr><td><code>align n</code></td><td>Pad to a multiple of <code>n</code> bytes, up to 4096. On ARM, <code>.align n</code> takes a power of two instead.</td></tr>
+<tr><td><code>incbin "file"</code></td><td>Include a file's bytes. This is the asset pipeline.</td></tr>
+<tr><td><code>gui</code></td><td>Make a Windows program without a console, like the <code>--gui</code> option.</td></tr>
+<tr><td><code>extern name, "library"</code></td><td>Import a function on macOS or Windows.</td></tr>
+<tr><td><code>entry name</code></td><td>Start somewhere other than <code>_start</code>.</td></tr>
+</table></div>
+
+<h2 id="macros">Macros and conditions</h2>
+<pre>%define LIVES 3
+%macro say 1                ; one argument, written %1
+    lea  rsi, [%1]
+    mov  edx, %1_end - %1   ; %1_end pastes onto the name
+    call write
+%endmacro
+
+%if WINDOWS                 ; also MACOS, LINUX, X64, ARM64
+    ...
+%elif LIVES > 2
+    ...
+%else
+    ...
+%endif
+
+%rep 4                      ; repeat a block
+    nop
+%endrep
+%include "sprites.asm"</pre>
+<p>Inside a macro, <code>%%name</code> is a label unique to each use.</p>
+
+<h2 id="x86">x86-64</h2>
+<p>Intel syntax, destination first. A bare label in brackets is always RIP-relative.</p>
+<pre>lea  rsi, [msg]             ; the address of msg
+mov  eax, [score]           ; the value stored at score
+mov  byte [rdi + rcx*4], 1  ; say the size when no register implies it</pre>
+<p>Supported: the general-purpose instructions, string operations, <code>lock</code> and <code>rep</code> prefixes, atomics, bit manipulation, and SSE through SSE4.2. Jumps take their shortest form automatically.</p>
+
+<h2 id="arm">ARM64</h2>
+<p>Standard Arm syntax. The <code>#</code> before constants is optional.</p>
+<pre>adrl x1, msg                ; the address of any label (adrp + add)
+ldr  w0, score              ; the value stored at a nearby label
+mov  x2, #0x123456789       ; as many instructions as it takes
+adrp x3, table              ; the long way round
+ldr  x3, [x3, :lo12:table]  ; or table@PAGE and table@PAGEOFF</pre>
+<p>Supported: the base integer instructions, loads and stores in every addressing mode, exclusives and LSE atomics, CRC32, scalar floating point, and the common NEON arithmetic, compare, shift, lane and <code>ld1</code>/<code>st1</code> instructions.</p>
+
+<h2 id="os">Speaking to the system</h2>
+<h3>Linux</h3>
+<p>Use system calls. The stack pointer is 16-byte aligned at entry and points to <code>argc</code>.</p>
+<pre>mov eax, 1      ; x86-64: number in rax, arguments in rdi rsi rdx r10 r8 r9
+syscall
+
+mov x8, #64     ; ARM64: number in x8, arguments in x0 to x5
+svc #0</pre>
+<h3>macOS</h3>
+<p>Your entry point is called like a C <code>main</code>, so returning from it exits. System calls work (add <code>0x2000000</code> to the number on x86-64; use <code>x16</code> and <code>svc #0x80</code> on ARM64), but Apple may renumber them. For anything lasting, import the C function:</p>
+<pre>extern write                                ; libSystem is the default
+extern NSBeep, "/System/Library/Frameworks/AppKit.framework/AppKit"</pre>
+<h3>Windows</h3>
+<p>Always import; Windows system calls change between releases. Remember the 32 bytes of shadow space on x86-64, and that the stack arrives 8 bytes off alignment.</p>
+<pre>extern MessageBoxA, "user32.dll"            ; kernel32.dll is the default</pre>
+<h3>Calling an import</h3>
+<p>An imported name is the address of a pointer to the function, on both systems.</p>
+<pre>call [WriteFile]            ; x86-64
+
+adrl x8, WriteFile          ; ARM64
+ldr  x8, [x8]
+blr  x8</pre>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>64-bit code only. No 16-bit, 32-bit or Thumb.</li>
+<li>No AVX, x87 or SVE yet. You can still write their bytes with <code>db</code>.</li>
+<li>No object files, debug information or dynamic linking on Linux. Schism writes finished programs.</li>
+<li>On macOS, addresses stored with <code>dq label</code> must live in <code>.data</code>.</li>
+</ul>
+</article></div></main>
+<footer class="wrap"><div><p class="small">Schism 3.0.0. Read slowly.</p><p class="small"><a href="index.html">Return to the surface</a></p></div></footer>
+<script src="main.js" defer></script>
+</body></html>

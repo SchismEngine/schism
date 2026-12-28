@@ -3,7 +3,10 @@
 A joke game engine that is a real assembler: x86-64 and ARM64 source in,
 native macOS, Linux and Windows executables out. No linker or SDK needed.
 
-It is open source, wholeheartedly. We are called Schism. We expect forks.
+Other orders reveal their mysteries by degrees, for a fee. Ours are right here.
+Schism is open source, wholeheartedly. Take it, change it, then break away and
+found an order of your own. We have been expecting you to.
+
 Visit https://schismengine.com to be converted.
 
     go run ./cmd/schism run examples/peak.arm64.asm     # or peak.x64.asm
